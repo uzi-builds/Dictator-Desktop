@@ -1,0 +1,33 @@
+
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const s=fs.readFileSync('web/index.html','utf8');
+const clip=(first,last)=>{const a=s.indexOf(first), b=s.indexOf(last,a+first.length);assert(a>=0&&b>a);return s.slice(a,b);};
+const f=clip('      async function startWebsiteAuth(provider, scope)', '      async function restoreWebsiteAccount()');
+const r=clip('        const original=desktopProfileVersion;\n        let running=false,lastCheck=Date.now();','        setInterval(refreshIdentity,30000);');
+const code=s.slice(s.indexOf('      let websiteFlowState ='),s.indexOf('      function websiteAuthError('));
+const settled=()=>new Promise(setImmediate);
+(async()=>{
+  let flushRelease,startRelease,pollRelease,requests=[],events=[],flushing=new Promise(v=>flushRelease=v), start_wait=new Promise(v=>startRelease=v), poll_wait=new Promise(v=>pollRelease=v);
+  const marker={signedIn:true,verified:true,website:true,provider:'google',sub:'test'};
+  const context=vm.createContext({L:(a,b)=>b,desktopRestoreRetry:false,state:{lang:'en'},authFlowSeq:0,desktopProfileVersion:'7',window:{__dictatorDesktopProfile:true},document:{querySelectorAll:()=>[],getElementById:()=>({})},setAuthNotice:(...v)=>events.push(v),websiteAuthError:v=>v,reloadDesktopProfile:()=>events.push('reload'),flushDesktopState:()=>flushing,setTimeout:fn=>setImmediate(fn),Date:{now:()=>200000},fetch:async(url)=>{requests.push(url); if(url.endsWith('/start'))return {json:()=>start_wait}; if(url.includes('/status?'))return {json:()=>poll_wait}; if(url.endsWith('/restore'))return {json:async()=>({ok:true,profileVersion:'7',account:marker})}; throw Error(url);},account:marker});
+  vm.runInContext(code+f+r+';lastCheck=1; this.startWebsiteAuth=startWebsiteAuth; this.refreshIdentity=refreshIdentity;',context);
+  const bg=context.refreshIdentity();
+  const first=context.startWebsiteAuth('google','onb');
+  await context.startWebsiteAuth('github','onb');
+  flushRelease();
+  await settled();
+  assert.deepEqual(requests,['/api/auth/site/start']);
+  startRelease({ok:true,state:'flow-one',expiresAt:400000});
+  await settled();
+  await context.startWebsiteAuth('google','onb');
+  await context.refreshIdentity();
+  for(let i=0;i<12 && requests.length<2;i++) await settled();
+  assert.deepEqual(requests,['/api/auth/site/start','/api/auth/site/status?state=flow-one']);
+  pollRelease({ok:true,account:marker});
+  await Promise.all([first,bg]);
+  assert.equal(events.filter(x=>x==='reload').length,1);
+  assert(events.some(v=>v[1]==='Sign-in is already open in your browser. Finish it there.'));
+  await context.refreshIdentity();
+  assert(requests.includes('/api/auth/site/restore'));
+  console.log('PASS double login clicks, late background restore, one browser handoff, one profile reload, restore resumes');
+})().catch(err=>{console.error(err);process.exitCode=1;});

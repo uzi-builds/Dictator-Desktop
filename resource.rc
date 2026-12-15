@@ -1,0 +1,47 @@
+#include "resource.h"
+
+IDI_APP_ICON   ICON   "icon.ico"
+IDR_HTML_INDEX RCDATA "web\\index.html"
+
+IDR_TAILWIND RCDATA "web\\vendor\\tailwind.css"
+IDR_FFLATE RCDATA "web\\vendor\\fflate.js"
+IDR_FILE_SUPPORT RCDATA "web\\file-support.js"
+IDR_PDF RCDATA "web\\vendor\\pdf.min.mjs"
+IDR_PDF_WORKER RCDATA "web\\vendor\\pdf.worker.min.mjs"
+
+IDR_DESKTOP_FEATURES RCDATA "web\\desktop-features.js"
+
+IDR_WORKBENCH RCDATA "web\\workbench.js"
+
+IDR_XTERM RCDATA "web\\vendor\\xterm.js"
+IDR_XTERM_CSS RCDATA "web\\vendor\\xterm.css"
+IDR_XTERM_FIT RCDATA "web\\vendor\\xterm-fit.js"
+
+IDR_OBSIDIAN RCDATA "web\\obsidian.js"
+
+IDR_SPLASH RCDATA "web\\splash.html"
+IDR_PRISM RCDATA "web\\obsidian-prism.html"
+IDR_ULTRACODE RCDATA "web\\ultracode.html"
+IDR_PLUGIN_CATALOG RCDATA "web\\plugin-catalog.js"
+
+1 VERSIONINFO
+ FILEVERSION 0,1,6,16
+ PRODUCTVERSION 0,1,6,16
+ FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "Dictator"
+   VALUE "ProductName", "Dictator"
+   VALUE "FileVersion", "0.1.6"
+   VALUE "ProductVersion", "0.1.6"
+   VALUE "OriginalFilename", "Dictator.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

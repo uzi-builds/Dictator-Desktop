@@ -1,0 +1,15 @@
+* text=auto
+*.cpp text eol=lf
+*.h text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.ico binary
+*.png binary
+*.woff2 binary
+# Match the bytes embedded in the Windows release on any checkout.
+*.mjs text eol=lf
+*.css text eol=lf
+web/desktop-features.js text eol=crlf
+web/workbench.js text eol=crlf

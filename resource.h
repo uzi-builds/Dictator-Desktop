@@ -1,0 +1,24 @@
+#pragma once
+
+#define IDI_APP_ICON   101
+#define IDR_HTML_INDEX 102
+
+#define IDR_TAILWIND 103
+#define IDR_FFLATE 104
+#define IDR_FILE_SUPPORT 105
+#define IDR_PDF 106
+#define IDR_PDF_WORKER 107
+
+#define IDR_DESKTOP_FEATURES 108
+
+#define IDR_WORKBENCH 109
+
+#define IDR_XTERM 110
+#define IDR_XTERM_CSS 111
+#define IDR_XTERM_FIT 112
+
+#define IDR_OBSIDIAN 113
+#define IDR_SPLASH 114
+#define IDR_PRISM 115
+#define IDR_ULTRACODE 116
+#define IDR_PLUGIN_CATALOG 117
